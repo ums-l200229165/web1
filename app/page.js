@@ -70,6 +70,7 @@ const projects = [
   }
 ];
 
+/* eslint-disable react/no-unescaped-entities */
 export default function HomePage() {
   const [selectedProject, setSelectedProject] = useState(null);
   

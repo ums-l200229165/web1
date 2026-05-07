@@ -512,7 +512,7 @@ export default function HomePage() {
                   <div className="flex items-start gap-3 mb-3">
                     <span className="text-2xl">📰</span>
                     <div className="flex-1">
-                      <h4 className="font-semibold text-blue-600 mb-1">Rezza Fahlevi's Blog</h4>
+                      <h4 className="font-semibold text-blue-600 mb-1">Rezza Fahlevi Blog</h4>
                       <p className="text-xs text-gray-500">Personal Blog</p>
                     </div>
                   </div>
@@ -743,7 +743,7 @@ export default function HomePage() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-gray-800">Contact</h2>
-            <p className="text-lg text-gray-600 mb-8">Let's Connect | Let's Collaborate</p>
+            <p className="text-lg text-gray-600 mb-8">Lets Connect | Lets Collaborate</p>
             <motion.div
               className="flex justify-center gap-6"
               initial={{ opacity: 0 }}

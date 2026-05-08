@@ -17,7 +17,7 @@ const projects = [
       "Optimized website performance and SEO",
       "Integrated real-time news updates and notifications"
     ],
-    thumbnail: "/images/cakrawalasolo.jpg",
+    thumbnail: "/images/cakrawala.png",
     status: "Completed"
   },
   {
@@ -33,7 +33,7 @@ const projects = [
       "Implemented interactive UI with educational content",
       "Supported community-based digital education initiatives"
     ],
-    thumbnail: "/images/waste-game.jpg",
+    thumbnail: "/images/game1.png",
     status: "Completed"
   },
   {
@@ -49,7 +49,7 @@ const projects = [
       "Integrated secure user authentication and data privacy",
       "Won national innovation award for mental health category"
     ],
-    thumbnail: "/images/sadhara.jpg",
+    thumbnail: "/images/sadhara.PNG",
     status: "Award Winner"
   },
   {
@@ -65,7 +65,7 @@ const projects = [
       "Created admin dashboard for test management",
       "Integrated automated grading and result analytics"
     ],
-    thumbnail: "/images/cbt.jpg",
+    thumbnail: "/images/cbt.png",
     status: "Completed"
   }
 ];
@@ -178,13 +178,69 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">About Me</h2>
-            <div className="bg-gray-50 rounded-lg p-8 shadow-md">
-              <p className="text-lg text-gray-700 leading-relaxed">
-                I am Rezza Fahlevi, a technology enthusiast, digital creator, and writer who is passionate about innovation, leadership, and impactful communication. My journey combines technology development, organizational experience, creative media, and writing as tools to create meaningful contributions for society. 
-                I have experience developing websites, digital platforms, and educational applications with a focus on modern design, functionality, and user experience. Alongside my work in technology, I actively engage in leadership and organizational activities that have strengthened my skills in collaboration, communication, 
-                project management, and strategic thinking. Beyond technology, I also enjoy writing as a way to share ideas, perspectives, and insights. For me, writing is not only about expressing thoughts, but also about inspiring people, building awareness, and creating meaningful conversations through digital media and public communication. I believe that technology and creativity should work together to solve real problems and create positive impact. Through every project, organization, and piece of writing, I continue to grow as a lifelong learner who is committed to innovation, leadership, and continuous self-development. </p>
-            </div>
+            <motion.h2
+              className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              About Me
+            </motion.h2>
+            <motion.div
+              className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-8 shadow-lg border border-blue-100"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.02, boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}
+            >
+              <motion.p
+                className="text-lg text-gray-700 leading-relaxed mb-4"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 0.6 }}
+                viewport={{ once: true }}
+              >
+                I am Rezza Fahlevi, a technology enthusiast, digital creator, and writer who is passionate about innovation, leadership, and impactful communication.
+              </motion.p>
+              <motion.p
+                className="text-lg text-gray-700 leading-relaxed mb-4"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 0.8 }}
+                viewport={{ once: true }}
+              >
+                My journey combines technology development, organizational experience, creative media, and writing as tools to create meaningful contributions for society.
+              </motion.p>
+              <motion.p
+                className="text-lg text-gray-700 leading-relaxed mb-4"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 1.0 }}
+                viewport={{ once: true }}
+              >
+                I have experience developing websites, digital platforms, and educational applications with a focus on modern design, functionality, and user experience.
+              </motion.p>
+              <motion.p
+                className="text-lg text-gray-700 leading-relaxed"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 1.2 }}
+                viewport={{ once: true }}
+              >
+                Alongside my work in technology, I actively engage in leadership and organizational activities that have strengthened my skills in collaboration, communication, project management, and strategic thinking. Beyond technology, I also enjoy writing as a way to share ideas, perspectives, and insights. For me, writing is not only about expressing thoughts, but also about inspiring people, building awareness, and creating meaningful conversations through digital media and public communication.
+              </motion.p>
+              <motion.p
+                className="text-lg text-gray-700 leading-relaxed"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 1.4 }}
+                viewport={{ once: true }}
+              >
+                I believe that technology and creativity should work together to solve real problems and create positive impact. Through every project, organization, and piece of writing, I continue to grow as a lifelong learner who is committed to innovation, leadership, and continuous self-development.
+              </motion.p>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -198,48 +254,73 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">Organization Experience</h2>
+            <motion.h2
+              className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              Organization Experience
+            </motion.h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <motion.div
-                className="bg-white rounded-lg p-6 shadow-md"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h3 className="text-xl font-semibold text-blue-600 mb-2">Chair of the Science Research Division (PIP), Central Java Provincial Chapter of IPM</h3>
-                <p className="text-gray-600">Period 2023-2026</p>
-              </motion.div>
-              <motion.div
-                className="bg-white rounded-lg p-6 shadow-md"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h3 className="text-xl font-semibold text-blue-600 mb-2">Governor BEM FKI UMS</h3>
-                <p className="text-gray-600">Period 2023</p>
-              </motion.div>
-              <motion.div
-                className="bg-white rounded-lg p-6 shadow-md"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h3 className="text-xl font-semibold text-blue-600 mb-2">Coordinator of IMM UMS Chapter – Internal Division</h3>
-                <p className="text-gray-600">Period 2024-2025</p>
-              </motion.div>
-              <motion.div
-                className="bg-white rounded-lg p-6 shadow-md"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h3 className="text-xl font-semibold text-blue-600 mb-2">Instructor Corps of the IMM City of Surakarta Branch – Chair of the Research and Development Division</h3>
-                <p className="text-gray-600">Period 2025-2026</p>
-              </motion.div>
-              <motion.div
-                className="bg-white rounded-lg p-6 shadow-md md:col-span-2"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              >
-                <h3 className="text-xl font-semibold text-blue-600 mb-2">4th International Culture and Academic Competition UMS – President</h3>
-                <p className="text-gray-600">Period 2025</p>
-              </motion.div>
+              {[
+                {
+                  title: "Chair of the Science Research Division (PIP), Central Java Provincial Chapter of IPM",
+                  period: "Period 2023-2026"
+                },
+                {
+                  title: "Governor BEM FKI UMS",
+                  period: "Period 2023"
+                },
+                {
+                  title: "Coordinator of IMM UMS Chapter – Internal Division",
+                  period: "Period 2024-2025"
+                },
+                {
+                  title: "Instructor Corps of the IMM City of Surakarta Branch – Chair of the Research and Development Division",
+                  period: "Period 2025-2026"
+                },
+                {
+                  title: "4th International Culture and Academic Competition UMS – President",
+                  period: "Period 2025",
+                  span: true
+                }
+              ].map((exp, index) => (
+                <motion.div
+                  key={index}
+                  className={`bg-white rounded-lg p-6 shadow-md ${exp.span ? 'md:col-span-2' : ''}`}
+                  initial={{ opacity: 0, y: 30, scale: 0.9 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ 
+                    scale: 1.05, 
+                    boxShadow: "0 20px 40px rgba(59, 130, 246, 0.15)",
+                    borderColor: "rgba(59, 130, 246, 0.3)"
+                  }}
+                  style={{ border: "1px solid transparent" }}
+                >
+                  <motion.h3 
+                    className="text-xl font-semibold text-blue-600 mb-2"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
+                    viewport={{ once: true }}
+                  >
+                    {exp.title}
+                  </motion.h3>
+                  <motion.p 
+                    className="text-gray-600"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
+                    viewport={{ once: true }}
+                  >
+                    {exp.period}
+                  </motion.p>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
@@ -267,10 +348,15 @@ export default function HomePage() {
                   whileHover={{ y: -8, scale: 1.02 }}
                   onClick={() => setSelectedProject(project)}
                 >
-                  <div className="relative h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
-                    <div className="text-6xl opacity-20 group-hover:opacity-30 transition-opacity">
-                      {project.title.charAt(0)}
-                    </div>
+                  <div className="relative h-48 overflow-hidden">
+                    <motion.img
+                      src={project.thumbnail}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      initial={{ scale: 1.1 }}
+                      whileHover={{ scale: 1.2 }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                     <div className="absolute top-4 right-4 bg-blue-600 text-white px-2 py-1 rounded-full text-xs font-medium">
                       {project.status}
                     </div>
@@ -539,12 +625,19 @@ export default function HomePage() {
                   whileHover={{ scale: 1.02, y: -4 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-6 text-white">
-                    <div className="text-4xl mb-3">📄</div>
-                    <h4 className="font-bold text-lg mb-2">Research Journal</h4>
-                    <p className="text-blue-100 text-sm">Prominent Scientific Publication</p>
-                  </div>
+                  <motion.div
+                    className="relative h-64 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center overflow-hidden group"
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <motion.img
+                      src="/jurnal.png"
+                      alt="Research Journal Cover"
+                      className="w-full h-full object-cover group-hover:opacity-90 transition-opacity"
+                    />
+                  </motion.div>
                   <div className="p-6">
+                    <h4 className="font-bold text-lg mb-2">Research Journal</h4>
+                    <p className="text-blue-600 text-sm font-medium mb-3">Prominent Scientific Publication</p>
                     <h5 className="font-semibold text-gray-800 mb-3">Implementation of Educational Games for Waste Sorting</h5>
                     <p className="text-gray-600 text-sm mb-3">As a Tool for Environmental Awareness among Communities in Parang Island, Karimunjawa</p>
                     <div className="space-y-2 text-xs text-gray-600 mb-4">
@@ -599,7 +692,7 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">Game Edukasi</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gray-800">Education Game</h2>
             
             {/* Waste Sorting Game Card */}
             <div className="grid md:grid-cols-2 gap-12 items-center">

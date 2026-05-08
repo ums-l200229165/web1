@@ -1,5 +1,6 @@
 import './globals.css';
 import Navbar from '../components/Navbar';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
   title: 'Rezza Fahlevi | Portofolio',
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
       <body className="pt-20">
         <Navbar />
         {children}
+        <Analytics />
       </body>
     </html>
   );

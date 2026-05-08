@@ -3,6 +3,144 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 
+// Contact Form Component
+function ContactForm() {
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus({ type: 'success', message: data.message });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus(null), 5000);
+      } else {
+        setStatus({ type: 'error', message: data.error || 'Gagal mengirim pesan' });
+      }
+    } catch (error) {
+      setStatus({ type: 'error', message: 'Terjadi kesalahan. Silakan coba lagi.' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="bg-white rounded-lg p-8 shadow-lg border border-blue-100">
+      <h3 className="text-2xl font-bold text-gray-800 mb-8">Send Me a Message</h3>
+
+      {status && (
+        <motion.div
+          className={`mb-6 p-4 rounded-lg flex items-center gap-3 ${
+            status.type === 'success'
+              ? 'bg-green-100 border border-green-300 text-green-800'
+              : 'bg-red-100 border border-red-300 text-red-800'
+          }`}
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <i className={`fas ${status.type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}`}></i>
+          <span>{status.message}</span>
+        </motion.div>
+      )}
+
+      <div className="space-y-5">
+        <div>
+          <label htmlFor="name" className="block text-gray-700 font-semibold mb-2">Nama</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition-all"
+            placeholder="Nama lengkap Anda"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="email" className="block text-gray-700 font-semibold mb-2">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition-all"
+            placeholder="email@example.com"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="subject" className="block text-gray-700 font-semibold mb-2">Subject</label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            value={formData.subject}
+            onChange={handleChange}
+            required
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition-all"
+            placeholder="Topik pesan Anda"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="message" className="block text-gray-700 font-semibold mb-2">Pesan</label>
+          <textarea
+            id="message"
+            name="message"
+            value={formData.message}
+            onChange={handleChange}
+            required
+            rows="5"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition-all resize-none"
+            placeholder="Tulis pesan Anda di sini..."
+          ></textarea>
+        </div>
+
+        <motion.button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-all duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
+          whileHover={{ scale: loading ? 1 : 1.02 }}
+          whileTap={{ scale: loading ? 1 : 0.98 }}
+        >
+          {loading ? (
+            <span className="flex items-center justify-center gap-2">
+              <i className="fas fa-spinner fa-spin"></i>
+              Mengirim...
+            </span>
+          ) : (
+            <span className="flex items-center justify-center gap-2">
+              <i className="fas fa-paper-plane"></i>
+              Kirim Pesan
+            </span>
+          )}
+        </motion.button>
+      </div>
+    </form>
+  );
+}
+
 const projects = [
   {
     id: 1,
@@ -179,7 +317,7 @@ export default function HomePage() {
             viewport={{ once: true }}
           >
             <motion.h2
-              className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800"
+              className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -187,8 +325,33 @@ export default function HomePage() {
             >
               About Me
             </motion.h2>
+            
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              {[
+                { icon: 'fa-laptop-code', title: 'Tech Enthusiast', desc: 'Passionate about developing modern, user-centric digital solutions with latest technologies and best practices.' },
+                { icon: 'fa-lightbulb', title: 'Digital Creator', desc: 'Creating meaningful digital experiences through innovative design, creative thinking, and strategic problem-solving.' },
+                { icon: 'fa-pen', title: 'Content Creator', desc: 'Sharing ideas and insights through writing on platforms like Rahma.id, IBTimes.id, and other media.' }
+              ].map((item, idx) => (
+                <motion.div
+                  key={idx}
+                  className="bg-white rounded-xl p-8 shadow-md border border-blue-100 text-center"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(59, 130, 246, 0.15)" }}
+                >
+                  <div className="text-4xl text-blue-600 mb-4">
+                    <i className={`fas ${item.icon}`}></i>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3">{item.title}</h3>
+                  <p className="text-gray-600">{item.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+
             <motion.div
-              className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-8 shadow-lg border border-blue-100"
+              className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-10 shadow-lg border border-blue-100"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -196,50 +359,56 @@ export default function HomePage() {
               whileHover={{ scale: 1.02, boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}
             >
               <motion.p
-                className="text-lg text-gray-700 leading-relaxed mb-4"
+                className="text-lg text-gray-700 leading-relaxed mb-6 pb-6 border-b border-blue-200"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 1, delay: 0.6 }}
                 viewport={{ once: true }}
               >
-                I am Rezza Fahlevi, a technology enthusiast, digital creator, and writer who is passionate about innovation, leadership, and impactful communication.
+                <span className="font-semibold text-blue-600 text-xl">I am Rezza Fahlevi</span>, a technology enthusiast, digital creator, and writer who is passionate about innovation, leadership, and impactful communication.
               </motion.p>
-              <motion.p
-                className="text-lg text-gray-700 leading-relaxed mb-4"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.8 }}
-                viewport={{ once: true }}
-              >
-                My journey combines technology development, organizational experience, creative media, and writing as tools to create meaningful contributions for society.
-              </motion.p>
-              <motion.p
-                className="text-lg text-gray-700 leading-relaxed mb-4"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 1.0 }}
-                viewport={{ once: true }}
-              >
-                I have experience developing websites, digital platforms, and educational applications with a focus on modern design, functionality, and user experience.
-              </motion.p>
-              <motion.p
-                className="text-lg text-gray-700 leading-relaxed"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 1.2 }}
-                viewport={{ once: true }}
-              >
-                Alongside my work in technology, I actively engage in leadership and organizational activities that have strengthened my skills in collaboration, communication, project management, and strategic thinking. Beyond technology, I also enjoy writing as a way to share ideas, perspectives, and insights. For me, writing is not only about expressing thoughts, but also about inspiring people, building awareness, and creating meaningful conversations through digital media and public communication.
-              </motion.p>
-              <motion.p
-                className="text-lg text-gray-700 leading-relaxed"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 1.4 }}
-                viewport={{ once: true }}
-              >
-                I believe that technology and creativity should work together to solve real problems and create positive impact. Through every project, organization, and piece of writing, I continue to grow as a lifelong learner who is committed to innovation, leadership, and continuous self-development.
-              </motion.p>
+              <div className="space-y-4">
+                <motion.div
+                  className="flex gap-4"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.8 }}
+                  viewport={{ once: true }}
+                >
+                  <i className="fas fa-check-circle text-blue-600 text-xl mt-1 flex-shrink-0"></i>
+                  <p className="text-gray-700">My journey combines <strong>technology development</strong>, <strong>organizational experience</strong>, creative media, and writing as tools to create meaningful contributions for society.</p>
+                </motion.div>
+                <motion.div
+                  className="flex gap-4"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 1.0 }}
+                  viewport={{ once: true }}
+                >
+                  <i className="fas fa-check-circle text-blue-600 text-xl mt-1 flex-shrink-0"></i>
+                  <p className="text-gray-700">I have experience developing <strong>websites</strong>, <strong>digital platforms</strong>, and <strong>educational applications</strong> with focus on modern design, functionality, and user experience.</p>
+                </motion.div>
+                <motion.div
+                  className="flex gap-4"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 1.2 }}
+                  viewport={{ once: true }}
+                >
+                  <i className="fas fa-check-circle text-blue-600 text-xl mt-1 flex-shrink-0"></i>
+                  <p className="text-gray-700">Actively engaged in <strong>leadership and organizational activities</strong> that strengthened collaboration, communication, project management, and strategic thinking skills.</p>
+                </motion.div>
+                <motion.div
+                  className="flex gap-4"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 1.4 }}
+                  viewport={{ once: true }}
+                >
+                  <i className="fas fa-check-circle text-blue-600 text-xl mt-1 flex-shrink-0"></i>
+                  <p className="text-gray-700">I believe that <strong>technology and creativity should work together</strong> to solve real problems and create positive impact on society.</p>
+                </motion.div>
+              </div>
             </motion.div>
           </motion.div>
         </div>
@@ -255,7 +424,7 @@ export default function HomePage() {
             viewport={{ once: true }}
           >
             <motion.h2
-              className="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800"
+              className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -263,64 +432,83 @@ export default function HomePage() {
             >
               Organization Experience
             </motion.h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                {
-                  title: "Chair of the Science Research Division (PIP), Central Java Provincial Chapter of IPM",
-                  period: "Period 2023-2026"
-                },
-                {
-                  title: "Governor BEM FKI UMS",
-                  period: "Period 2023"
-                },
-                {
-                  title: "Coordinator of IMM UMS Chapter – Internal Division",
-                  period: "Period 2024-2025"
-                },
-                {
-                  title: "Instructor Corps of the IMM City of Surakarta Branch – Chair of the Research and Development Division",
-                  period: "Period 2025-2026"
-                },
-                {
-                  title: "4th International Culture and Academic Competition UMS – President",
-                  period: "Period 2025",
-                  span: true
-                }
-              ].map((exp, index) => (
-                <motion.div
-                  key={index}
-                  className={`bg-white rounded-lg p-6 shadow-md ${exp.span ? 'md:col-span-2' : ''}`}
-                  initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ 
-                    scale: 1.05, 
-                    boxShadow: "0 20px 40px rgba(59, 130, 246, 0.15)",
-                    borderColor: "rgba(59, 130, 246, 0.3)"
-                  }}
-                  style={{ border: "1px solid transparent" }}
-                >
-                  <motion.h3 
-                    className="text-xl font-semibold text-blue-600 mb-2"
-                    initial={{ opacity: 0, x: -20 }}
+            
+            <div className="relative">
+              {/* Timeline line */}
+              <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-600 to-purple-600 transform md:-translate-x-1/2"></div>
+
+              <div className="space-y-8 md:space-y-12">
+                {[
+                  {
+                    title: "Chair of the Science Research Division (PIP), Central Java Provincial Chapter of IPM",
+                    period: "2023 - 2026",
+                    icon: "fa-microscope",
+                    side: "left"
+                  },
+                  {
+                    title: "Governor BEM FKI UMS",
+                    period: "2023",
+                    icon: "fa-crown",
+                    side: "right"
+                  },
+                  {
+                    title: "Coordinator of IMM UMS Chapter – Internal Division",
+                    period: "2024 - 2025",
+                    icon: "fa-users",
+                    side: "left"
+                  },
+                  {
+                    title: "Instructor Corps of the IMM City of Surakarta Branch – Chair of the Research and Development Division",
+                    period: "2025 - 2026",
+                    icon: "fa-book",
+                    side: "right"
+                  },
+                  {
+                    title: "4th International Culture and Academic Competition UMS – President",
+                    period: "2025",
+                    icon: "fa-globe",
+                    side: "left"
+                  }
+                ].map((exp, index) => (
+                  <motion.div
+                    key={index}
+                    className={`relative md:flex md:${exp.side === 'left' ? 'flex-row-reverse' : 'flex-row'}`}
+                    initial={{ opacity: 0, x: exp.side === 'left' ? -30 : 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
                     viewport={{ once: true }}
                   >
-                    {exp.title}
-                  </motion.h3>
-                  <motion.p 
-                    className="text-gray-600"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
-                    viewport={{ once: true }}
-                  >
-                    {exp.period}
-                  </motion.p>
-                </motion.div>
-              ))}
+                    {/* Circle on timeline */}
+                    <div className="absolute left-0 md:left-1/2 top-6 md:top-4 w-8 h-8 bg-white border-4 border-blue-600 rounded-full transform md:-translate-x-1/2 flex items-center justify-center">
+                      <div className="w-4 h-4 bg-blue-600 rounded-full"></div>
+                    </div>
+
+                    {/* Content */}
+                    <div className={`ml-12 md:ml-0 md:w-1/2 ${exp.side === 'left' ? 'md:pr-8' : 'md:pl-8'}`}>
+                      <motion.div
+                        className="bg-white rounded-lg p-6 shadow-md border border-blue-100"
+                        whileHover={{
+                          y: -5,
+                          boxShadow: "0 20px 40px rgba(59, 130, 246, 0.15)"
+                        }}
+                      >
+                        <div className="flex items-start gap-4">
+                          <div className="text-2xl text-blue-600 flex-shrink-0">
+                            <i className={`fas ${exp.icon}`}></i>
+                          </div>
+                          <div className="flex-1">
+                            <h3 className="text-lg font-bold text-gray-800 mb-2">{exp.title}</h3>
+                            <div className="flex items-center gap-2 text-blue-600 font-semibold">
+                              <i className="fas fa-calendar-alt text-sm"></i>
+                              <p>{exp.period}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
@@ -402,63 +590,100 @@ export default function HomePage() {
             <div className="relative">
               <button
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm rounded-full p-2 hover:bg-white transition-colors"
+                className="absolute top-4 right-4 z-10 bg-white/80 backdrop-blur-sm rounded-full p-2 hover:bg-white transition-colors shadow-lg"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
 
-              <div className="h-64 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
-                <div className="text-8xl opacity-20">
-                  {selectedProject.title.charAt(0)}
+              {/* Thumbnail/Image Section */}
+              <div className="relative h-72 bg-gradient-to-br from-blue-100 to-purple-100 overflow-hidden flex items-center justify-center">
+                {selectedProject.thumbnail ? (
+                  <motion.img
+                    src={selectedProject.thumbnail}
+                    alt={selectedProject.title}
+                    className="w-full h-full object-cover"
+                    initial={{ scale: 0.95 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.5 }}
+                  />
+                ) : (
+                  <div className="text-center">
+                    <i className="fas fa-image text-8xl opacity-30 text-gray-400 mb-4"></i>
+                    <p className="text-gray-400">No Image Available</p>
+                  </div>
+                )}
+                <div className="absolute top-4 right-4 bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium">
+                  {selectedProject.status}
                 </div>
               </div>
 
               <div className="p-8">
-                <div className="flex items-start gap-6 mb-6">
-                  <div className="flex-1">
-                    <h2 className="text-3xl font-bold text-gray-800 mb-2">{selectedProject.title}</h2>
-                    <p className="text-blue-600 font-medium text-lg mb-4">{selectedProject.subtitle}</p>
-                    <p className="text-gray-600 leading-relaxed">{selectedProject.description}</p>
-                  </div>
-                  <div className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium">
-                    {selectedProject.status}
-                  </div>
+                <div className="mb-8">
+                  <h2 className="text-4xl font-bold text-gray-800 mb-2">{selectedProject.title}</h2>
+                  <p className="text-blue-600 font-medium text-lg mb-4">{selectedProject.subtitle}</p>
+                  <p className="text-gray-600 text-lg leading-relaxed">{selectedProject.description}</p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-800 mb-4">Role & Technologies</h3>
-                    <div className="space-y-4">
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 }}
+                  >
+                    <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                      <i className="fas fa-briefcase text-blue-600"></i>
+                      Role & Technologies
+                    </h3>
+                    <div className="space-y-6">
                       <div>
-                        <p className="font-medium text-gray-700 mb-2">Role:</p>
-                        <p className="text-gray-600">{selectedProject.role}</p>
+                        <p className="font-bold text-gray-800 mb-2 flex items-center gap-2">
+                          <i className="fas fa-user text-blue-600"></i>
+                          Role:
+                        </p>
+                        <p className="text-gray-600 pl-7">{selectedProject.role}</p>
                       </div>
                       <div>
-                        <p className="font-medium text-gray-700 mb-2">Technologies:</p>
-                        <div className="flex flex-wrap gap-2">
+                        <p className="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                          <i className="fas fa-wrench text-blue-600"></i>
+                          Technologies:
+                        </p>
+                        <div className="flex flex-wrap gap-2 pl-7">
                           {selectedProject.tech.map((tech) => (
-                            <span key={tech} className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                            <span key={tech} className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
                               {tech}
                             </span>
                           ))}
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-800 mb-4">Key Contributions</h3>
-                    <ul className="space-y-3">
+                  <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 }}
+                  >
+                    <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                      <i className="fas fa-star text-blue-600"></i>
+                      Key Contributions
+                    </h3>
+                    <ul className="space-y-4">
                       {selectedProject.contributions.map((contribution, index) => (
-                        <li key={index} className="flex items-start gap-3">
+                        <motion.li
+                          key={index}
+                          className="flex items-start gap-3"
+                          initial={{ opacity: 0, x: 20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.2 + index * 0.05 }}
+                        >
                           <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
                           <p className="text-gray-600">{contribution}</p>
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
-                  </div>
+                  </motion.div>
                 </div>
               </div>
             </div>
@@ -480,7 +705,7 @@ export default function HomePage() {
             {/* Articles Section */}
             <div className="mb-16">
               <h3 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-                <span className="text-blue-600">✍️</span> Articles & Columns
+                <i className="fas fa-pen-fancy text-blue-600"></i> Articles & Columns
               </h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <motion.a
@@ -492,7 +717,7 @@ export default function HomePage() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-2xl">📰</span>
+                    <i className="fas fa-newspaper text-2xl text-blue-600"></i>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-600 mb-1">Rahma.id</h4>
                       <p className="text-xs text-gray-500">Digital Literacy Platform</p>
@@ -513,7 +738,7 @@ export default function HomePage() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-2xl">📰</span>
+                    <i className="fas fa-newspaper text-2xl text-blue-600"></i>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-600 mb-1">IBTimes.id</h4>
                       <p className="text-xs text-gray-500">Digital News Media</p>
@@ -534,7 +759,7 @@ export default function HomePage() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-2xl">📰</span>
+                    <i className="fas fa-newspaper text-2xl text-blue-600"></i>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-600 mb-1">Suara Aisyiyah</h4>
                       <p className="text-xs text-gray-500">Organization Magazine</p>
@@ -555,7 +780,7 @@ export default function HomePage() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-2xl">📰</span>
+                    <i className="fas fa-newspaper text-2xl text-blue-600"></i>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-600 mb-1">Solopos</h4>
                       <p className="text-xs text-gray-500">Local Media (E-Pos)</p>
@@ -576,7 +801,7 @@ export default function HomePage() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-2xl">📰</span>
+                    <i className="fas fa-newspaper text-2xl text-blue-600"></i>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-600 mb-1">Suara Muhammadiyah</h4>
                       <p className="text-xs text-gray-500">Organization Media</p>
@@ -597,7 +822,7 @@ export default function HomePage() {
                   transition={{ duration: 0.3 }}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <span className="text-2xl">📰</span>
+                    <i className="fas fa-newspaper text-2xl text-blue-600"></i>
                     <div className="flex-1">
                       <h4 className="font-semibold text-blue-600 mb-1">Rezza Fahlevi Blog</h4>
                       <p className="text-xs text-gray-500">Personal Blog</p>
@@ -614,7 +839,7 @@ export default function HomePage() {
             {/* Publications Section */}
             <div>
               <h3 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-                <span className="text-blue-600">📚</span> Publicaciones Científicas & Libros
+                <span className="text-blue-600">📚</span> Publication
               </h3>
               <div className="grid md:grid-cols-2 gap-8">
                 <motion.a
@@ -828,47 +1053,207 @@ export default function HomePage() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-4 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
+      <section id="contact" className="py-20 px-4 bg-gradient-to-b from-white to-blue-50">
+        <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-gray-800">Contact</h2>
-            <p className="text-lg text-gray-600 mb-8">Lets Connect | Lets Collaborate</p>
-            <motion.div
-              className="flex justify-center gap-6"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <motion.a
-                href="https://instagram.com/rezzafa_"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-800">Get In Touch</h2>
+            <p className="text-center text-gray-600 text-lg mb-12">Lets Connect | Lets Collaborate</p>
+
+            <div className="grid md:grid-cols-2 gap-12">
+              {/* Contact Form */}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
               >
-                Instagram
-              </motion.a>
-              <motion.a
-                href="https://linkedin.com/in/rezzafa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 border-2 border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
+                <ContactForm />
+              </motion.div>
+
+              {/* Contact Info */}
+              <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+                className="space-y-8"
               >
-                LinkedIn
-              </motion.a>
-            </motion.div>
+                <div className="bg-white rounded-lg p-8 shadow-lg border border-blue-100">
+                  <h3 className="text-2xl font-bold text-gray-800 mb-8">Connect With Me</h3>
+                  
+                  <div className="space-y-6">
+                    <a href="mailto:masrezzapkj@gmail.com" className="flex items-center gap-4 group">
+                      <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white group-hover:bg-blue-700 transition-all transform group-hover:scale-110">
+                        <i className="fas fa-envelope"></i>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-800 group-hover:text-blue-600">Email</p>
+                        <p className="text-gray-600 text-sm">masrezzapkj@gmail.com</p>
+                      </div>
+                    </a>
+
+                    <a href="https://instagram.com/rezzafa_" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                      <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white group-hover:bg-blue-700 transition-all transform group-hover:scale-110">
+                        <i className="fab fa-instagram"></i>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-800 group-hover:text-blue-600">Instagram</p>
+                        <p className="text-gray-600 text-sm">@rezzafa_</p>
+                      </div>
+                    </a>
+
+                    <a href="https://linkedin.com/in/rezzafa" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                      <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white group-hover:bg-blue-700 transition-all transform group-hover:scale-110">
+                        <i className="fab fa-linkedin"></i>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-800 group-hover:text-blue-600">LinkedIn</p>
+                        <p className="text-gray-600 text-sm">rezzafa</p>
+                      </div>
+                    </a>
+
+                    <a href="https://rezzafa.wordpress.com/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                      <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white group-hover:bg-blue-700 transition-all transform group-hover:scale-110">
+                        <i className="fab fa-wordpress"></i>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-gray-800 group-hover:text-blue-600">Blog</p>
+                        <p className="text-gray-600 text-sm">rezzafa.wordpress.com</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg p-8 shadow-lg text-white">
+                  <h4 className="text-xl font-bold mb-4">Response Time</h4>
+                  <p className="text-blue-100 mb-4">I usually respond to messages within 24 hours. Looking forward to connecting with you!</p>
+                  <div className="flex items-center gap-2 text-blue-100">
+                    <i className="fas fa-check-circle"></i>
+                    <span>Available for collaborations and opportunities</span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-300 py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          {/* Main Footer Content */}
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            {/* Brand */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white">
+                  <span className="font-bold">R</span>
+                </div>
+                <span className="text-xl font-bold text-white">RAFAHL</span>
+              </div>
+              <p className="text-gray-400 text-sm leading-relaxed">Tech enthusiast, digital creator, and organizational leader passionate about innovation and meaningful impact.</p>
+            </motion.div>
+
+            {/* Quick Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="font-bold text-white mb-6">Quick Links</h4>
+              <ul className="space-y-3">
+                <li><a href="#home" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fas fa-chevron-right text-xs"></i> Home</a></li>
+                <li><a href="#about" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fas fa-chevron-right text-xs"></i> About</a></li>
+                <li><a href="#projects" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fas fa-chevron-right text-xs"></i> Projects</a></li>
+                <li><a href="#writing" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fas fa-chevron-right text-xs"></i> Writing</a></li>
+                <li><a href="#contact" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fas fa-chevron-right text-xs"></i> Contact</a></li>
+              </ul>
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="font-bold text-white mb-6">Social Media</h4>
+              <ul className="space-y-3">
+                <li><a href="https://instagram.com/rezzafa_" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fab fa-instagram"></i> Instagram</a></li>
+                <li><a href="https://linkedin.com/in/rezzafa" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fab fa-linkedin"></i> LinkedIn</a></li>
+                <li><a href="https://rezzafa.wordpress.com/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fab fa-wordpress"></i> Blog</a></li>
+                <li><a href="mailto:masrezzapkj@gmail.com" className="text-gray-400 hover:text-blue-400 transition-colors flex items-center gap-2"><i className="fas fa-envelope"></i> Email</a></li>
+              </ul>
+            </motion.div>
+
+            {/* Contact Info */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="font-bold text-white mb-6">Get In Touch</h4>
+              <ul className="space-y-4">
+                <li>
+                  <p className="text-gray-400 text-sm"><span className="text-blue-400 font-semibold">Email:</span> masrezzapkj@gmail.com</p>
+                </li>
+                <li>
+                  <p className="text-gray-400 text-sm"><span className="text-blue-400 font-semibold">Location:</span> Surakarta, Indonesia</p>
+                </li>
+                <li>
+                  <p className="text-gray-400 text-sm"><span className="text-blue-400 font-semibold">Response:</span> Within 24 hours</p>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+
+          {/* Divider */}
+          <div className="border-t border-gray-800 my-12"></div>
+
+          {/* Bottom Footer */}
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <motion.p
+              className="text-gray-400 text-sm text-center md:text-left"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+            >
+              &copy; 2026 Rezza Fahlevi. All rights reserved. Crafted with <span className="text-red-500"></span> using Next.js, Tailwind CSS, and Framer Motion.
+            </motion.p>
+
+            <motion.div
+              className="flex gap-4"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <a href="#home" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all">
+                <i className="fas fa-arrow-up"></i>
+              </a>
+              <a href="https://instagram.com/rezzafa_" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all">
+                <i className="fab fa-instagram"></i>
+              </a>
+              <a href="https://linkedin.com/in/rezzafa" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all">
+                <i className="fab fa-linkedin"></i>
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

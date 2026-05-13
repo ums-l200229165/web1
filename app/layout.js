@@ -1,14 +1,33 @@
 import './globals.css';
 import Navbar from '../components/Navbar';
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata = {
   title: 'Rezza Fahlevi | Portofolio',
-  description: 'Web Portofolio Rezza Fahlevi',
+  description: 'Portofolio digital Rezza Fahlevi – pembuat aplikasi, pengembang platform, dan penulis kreatif dari Surakarta.',
   icons: {
     icon: [
       { url: '/logo-r.svg', type: 'image/svg+xml' },
     ],
   },
+  openGraph: {
+    title: 'Rezza Fahlevi | Portofolio',
+    description: 'Portofolio digital Rezza Fahlevi – pembuat aplikasi, pengembang platform, dan penulis kreatif dari Surakarta.',
+    type: 'website',
+    images: [
+      {
+        url: '/rezza.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Foto Rezza Fahlevi'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Rezza Fahlevi | Portofolio',
+    description: 'Portofolio digital Rezza Fahlevi – pembuat aplikasi, pengembang platform, dan penulis kreatif dari Surakarta.'
+  }
 };
 
 export default function RootLayout({ children }) {

@@ -6,7 +6,9 @@ import { useState, useEffect } from 'react';
 const navItems = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Organization' },
+  { href: '#testimonials', label: 'Testimonials' },
   { href: '#projects', label: 'Projects' },
   { href: '#writing', label: 'Writing' },
   { href: '#contact', label: 'Contact' },

@@ -156,7 +156,8 @@ const projects = [
       "Integrated real-time news updates and notifications"
     ],
     thumbnail: "/images/cakrawala.png",
-    status: "Completed"
+    status: "Completed",
+    impact: "Meningkatkan pengalaman pembaca dengan tampilan modern dan sistem berita real-time untuk audience Surakarta."
   },
   {
     id: 2,
@@ -172,7 +173,8 @@ const projects = [
       "Supported community-based digital education initiatives"
     ],
     thumbnail: "/images/game1.png",
-    status: "Completed"
+    status: "Completed",
+    impact: "Memperkuat kesadaran lingkungan melalui game edukasi interaktif yang dirancang untuk semua usia."
   },
   {
     id: 3,
@@ -188,7 +190,8 @@ const projects = [
       "Won national innovation award for mental health category"
     ],
     thumbnail: "/images/sadhara.PNG",
-    status: "Award Winner"
+    status: "Award Winner",
+    impact: "Mendukung pengembangan aplikasi kesehatan mental yang meraih penghargaan inovasi nasional."
   },
   {
     id: 4,
@@ -204,11 +207,44 @@ const projects = [
       "Integrated automated grading and result analytics"
     ],
     thumbnail: "/images/cbt.png",
-    status: "Completed"
+    status: "Completed",
+    impact: "Menghadirkan platform tes yang aman dan efisien untuk institusi pendidikan."
   }
 ];
 
-/* eslint-disable react/no-unescaped-entities */
+const skills = [
+  {
+    category: 'Frontend',
+    items: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'HTML & CSS']
+  },
+  {
+    category: 'Backend',
+    items: ['Laravel', 'Node.js', 'MySQL', 'MongoDB', 'Firebase']
+  },
+  {
+    category: 'Design & Content',
+    items: ['Figma', 'UI/UX', 'Digital Writing', 'Content Strategy']
+  }
+];
+
+const testimonials = [
+  {
+    quote: 'Rezza consistently delivers polished digital experiences with strong attention to usability and storytelling.',
+    name: 'Dr. Aulia Rahma',
+    role: 'Mentor IPM Central Java'
+  },
+  {
+    quote: 'His ability to lead teams and translate complex problems into practical solutions is impressive.',
+    name: 'Budi Santoso',
+    role: 'Project Partner'
+  },
+  {
+    quote: 'Rezza combines technical skill, creative thinking, and strong communication in every project.',
+    name: 'Siti Nurhaliza',
+    role: 'Collaborator & Content Editor'
+  }
+];
+
 export default function HomePage() {
   const [selectedProject, setSelectedProject] = useState(null);
   
@@ -253,7 +289,7 @@ export default function HomePage() {
                   transition={{ delay: 0.4, duration: 0.7 }}
                 >
                  Tech Enthusiast • Digital Creator • Organizational Leader
-                 Passionate about technology, leadership, and digital media - building modern, impactful, and meaningful digital experiences for communities and the future. Explore Projects, Let’s Connect!
+                 Passionate about technology, leadership, and digital media — building modern, impactful digital products for communities, education, and organizations. Explore Projects, Let’s Connect!
                 </motion.p>
 
                 <motion.div
@@ -273,6 +309,13 @@ export default function HomePage() {
                     className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold text-slate-700 transition-all duration-300 hover:border-blue-600 hover:text-blue-600 shadow-sm"
                   >
                     Contact Me
+                  </a>
+                  <a
+                    href="/Rezza_Fahlevi_CV.pdf"
+                    download
+                    className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-slate-900 text-white px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-semibold transition-all duration-300 hover:bg-slate-800 shadow-sm"
+                  >
+                    Download CV
                   </a>
                 </motion.div>
               </div>
@@ -414,6 +457,40 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-4 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Skills & Tools</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {skills.map((skill) => (
+                <motion.div
+                  key={skill.category}
+                  className="bg-white rounded-3xl p-8 shadow-md border border-slate-200"
+                  whileHover={{ y: -6, boxShadow: '0 25px 50px rgba(15, 23, 42, 0.08)' }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <h3 className="text-xl font-semibold text-gray-800 mb-5">{skill.category}</h3>
+                  <div className="space-y-3">
+                    {skill.items.map((item) => (
+                      <p key={item} className="text-gray-600 flex items-center gap-3">
+                        <span className="inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
+                        {item}
+                      </p>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Experience Section */}
       <section id="experience" className="py-20 px-4 bg-gray-50">
         <div className="max-w-4xl mx-auto">
@@ -514,6 +591,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-20 px-4 bg-blue-50">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-800">Testimonials</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {testimonials.map((testimonial, index) => (
+                <motion.div
+                  key={index}
+                  className="bg-white rounded-3xl p-8 shadow-md border border-blue-100"
+                  whileHover={{ y: -5, boxShadow: '0 20px 45px rgba(59, 130, 246, 0.12)' }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <p className="text-gray-700 mb-8 text-sm leading-relaxed">“{testimonial.quote}”</p>
+                  <div>
+                    <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                    <p className="text-sm text-gray-500">{testimonial.role}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Projects Section */}
       <section id="projects" className="py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
@@ -565,6 +672,7 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
+                    <p className="text-sm text-slate-500 mt-4">{project.impact}</p>
                   </div>
                 </motion.div>
               ))}

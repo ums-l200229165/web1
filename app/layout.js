@@ -2,6 +2,7 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import { Analytics } from "@vercel/analytics/next"
 
+export const metadataBase = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://rezzafahlevi.my.id');
 export const metadata = {
   title: 'Rezza Fahlevi | Portofolio',
   description: 'Portofolio digital Rezza Fahlevi – pembuat aplikasi, pengembang platform, dan penulis kreatif dari Surakarta.',

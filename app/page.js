@@ -208,7 +208,26 @@ const projects = [
     ],
     thumbnail: "/images/cbt.png",
     status: "Completed",
-    impact: "Menghadirkan platform tes yang aman dan efisien untuk institusi pendidikan."
+    impact: "Menghadirkan platform tes yang aman dan efisien untuk institusi pendidikan.",
+    url: "#"
+  },
+  {
+    id: 5,
+    title: "Task Management Web",
+    subtitle: "Productivity & Task Tracker",
+    description: "A task management web app built to organize, track, and complete daily work items with a clean and responsive interface.",
+    role: "Web Developer",
+    tech: ["Next.js", "Tailwind CSS", "JavaScript", "Vercel"],
+    contributions: [
+      "Designed the project dashboard for task creation and progress tracking",
+      "Implemented responsive UI and interactive task controls",
+      "Deployed the app to Vercel for fast and reliable access",
+      "Optimized experience for desktop and mobile users"
+    ],
+    thumbnail: "/images/task.png",
+    status: "Live",
+    impact: "Mempercepat alur kerja dengan fitur manajemen tugas yang jelas dan dapat diakses kapan saja.",
+    url: "https://task-management-rezza.vercel.app"
   }
 ];
 
@@ -791,6 +810,18 @@ export default function HomePage() {
                         </motion.li>
                       ))}
                     </ul>
+                    {selectedProject.url && (
+                      <div className="mt-8">
+                        <a
+                          href={selectedProject.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-white font-semibold hover:bg-blue-700 transition-colors"
+                        >
+                          Visit Project
+                        </a>
+                      </div>
+                    )}
                   </motion.div>
                 </div>
               </div>

@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Rezza Fahlevi — Portfolio & Digital Journal
 
-## Getting Started
+An editorial personal portfolio built with Next.js App Router, React, and Tailwind CSS. The site includes separate pages for Home, About, Writing, Projects, Experience, Journal, Running, and Contact.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Create an optimized production build with `npm run build`, then run it with `npm run start`. Use `npm run lint` to check the application with ESLint.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Updating portfolio content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Shared portfolio content is kept in [`app/content.js`](./app/content.js). Update the project, article, publication, skills, experience, and social-link entries there; the relevant pages render those entries automatically.
 
-## Learn More
+Replace or add images in `public/` and update their paths in `app/content.js`. The running page intentionally contains empty log, event, story, and gallery placeholders until personal running records and photos are ready.
 
-To learn more about Next.js, take a look at the following resources:
+The contact form uses the existing `/api/contact` endpoint. Configure its mail credentials in environment variables for deployments; do not commit credentials.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project is compatible with Vercel. Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin when deploying; it is used for metadata and the sitemap.

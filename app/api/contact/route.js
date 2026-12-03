@@ -4,15 +4,13 @@ export async function POST(request) {
   try {
     const { name, email, subject, message } = await request.json();
 
-    // Validasi input
     if (!name || !email || !subject || !message) {
       return Response.json(
-        { error: 'Semua field harus diisi' },
+        { error: 'Please complete every field.' },
         { status: 400 }
       );
     }
 
-    // Konfigurasi transporter (menggunakan Gmail atau email service lain)
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
@@ -21,41 +19,39 @@ export async function POST(request) {
       },
     });
 
-    // Email ke pemilik website
     const mailOptions = {
       from: email,
       to: 'masrezzapkj@gmail.com',
-      subject: `Pesan Baru dari Portfolio: ${subject}`,
+      subject: `New portfolio message: ${subject}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #2563EB;">Pesan Baru dari Portfolio</h2>
-          <p><strong>Nama:</strong> ${name}</p>
+          <h2 style="color: #2563EB;">New portfolio message</h2>
+          <p><strong>Name:</strong> ${name}</p>
           <p><strong>Email:</strong> ${email}</p>
           <p><strong>Subject:</strong> ${subject}</p>
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
-          <h3>Pesan:</h3>
+          <h3>Message:</h3>
           <p style="white-space: pre-wrap; color: #374151;">${message}</p>
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
-          <p style="color: #6b7280; font-size: 12px;">Email ini dikirim dari form kontak di portfolio Rezza Fahlevi</p>
+          <p style="color: #6b7280; font-size: 12px;">Sent from the contact form on Rezza Fahlevi's portfolio.</p>
         </div>
       `,
     };
 
-    // Email konfirmasi ke pengirim
     const confirmationEmail = {
       from: 'masrezzapkj@gmail.com',
       to: email,
-      subject: 'Terima Kasih - Pesan Anda Telah Diterima',
+      subject: 'Thank you — your message has been received',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #2563EB;">Terima Kasih, ${name}!</h2>
-          <p>Kami telah menerima pesan Anda dengan baik. Tim kami akan segera merespons dalam waktu 24 jam.</p>
+          <h2 style="color: #2563EB;">Thank you, ${name}!</h2>
+          <p>Your message has been received. I will get back to you within 24 hours.</p>
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
-          <h3>Detail Pesan Anda:</h3>
+          <h3>Your message:</h3>
           <p><strong>Subject:</strong> ${subject}</p>
           <p style="white-space: pre-wrap; color: #374151;">${message}</p>
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
-          <p style="color: #6b7280;">Salam hormat,<br>Rezza Fahlevi</p>
+          <p style="color: #6b7280;">Best regards,<br>Rezza Fahlevi</p>
         </div>
       `,
     };
@@ -64,13 +60,13 @@ export async function POST(request) {
     await transporter.sendMail(confirmationEmail);
 
     return Response.json(
-      { success: true, message: 'Pesan berhasil dikirim! Terima kasih telah menghubungi kami.' },
+      { success: true, message: 'Your message has been sent. Thank you for reaching out.' },
       { status: 200 }
     );
   } catch (error) {
     console.error('Error sending email:', error);
     return Response.json(
-      { error: 'Gagal mengirim pesan. Silakan coba lagi nanti.' },
+      { error: 'Your message could not be sent. Please try again later.' },
       { status: 500 }
     );
   }
